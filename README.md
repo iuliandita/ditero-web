@@ -8,7 +8,7 @@ Built with Astro, TypeScript, and native CSS. English, German, Spanish, French, 
 
 The current public release is [v0.1.0-beta.5](https://github.com/iuliandita/ditero/releases/tag/v0.1.0-beta.5).
 
-Use Bun 1.5.0 and Node.js 24.
+Use Bun 1.5.0 and Node.js 26.
 
 ```sh
 bun install --frozen-lockfile

@@ -16,7 +16,7 @@ function fixture(root) {
     write(`${route.slice(1)}index.html`, `<html dir=${locale === 'ar' ? 'rtl' : 'ltr'} lang=${locale}><head><meta content="index, follow" name=robots><link href="${contract.origin}${route}" rel=canonical>${alternates}<script type="application/ld+json">${JSON.stringify({ softwareVersion: contract.softwareVersion, description: '<link rel="canonical" href="fake">' })}</script><meta content="https://static.cloudflareinsights.com/beacon.min.js" http-equiv="Content-Security-Policy"></head><body><a href="${contract.repository}">Source</a><a href="${contract.releaseUrl}">Release</a><a href="${contract.pageUrl(locale, 'downloads')}">Downloads</a></body></html>`);
   }
   write('404.html', '<html><head><meta name=robots content="noindex, follow"></head></html>');
-  write('robots.txt', `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${contract.origin}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${contract.origin}/sitemap.xml\n`);
   write('sitemap.xml', `<urlset>${contract.locales.flatMap(locale => contract.paths.map(path => `<url><loc>${contract.origin}${contract.pageUrl(locale, path)}</loc></url>`)).join('')}</urlset>`);
 }
 

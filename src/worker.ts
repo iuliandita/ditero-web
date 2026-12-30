@@ -9,7 +9,7 @@ const redirectHeaders = {
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'Content-Security-Policy': "frame-ancestors 'none'",
-  'Content-Signal': 'search=yes, ai-input=yes, ai-train=no',
+  'Content-Signal': 'search=yes, ai-input=yes, ai-train=yes',
 };
 
 export default {

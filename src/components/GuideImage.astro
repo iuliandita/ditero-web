@@ -1,0 +1,22 @@
+---
+import { captures, copy, type GuideImage, type Locale } from '../content';
+interface Props { name: GuideImage; locale: Locale }
+const { name, locale } = Astro.props;
+const t = copy[locale];
+// Theme and device variants follow the capture file names under public/images.
+const image = {
+  shopping: { alt: captures[locale].shopping, desktop: [439, 441], mobile: [390, 624], file: (device: string, theme: string) => `/images/proof/shopping-${device}-${theme}` },
+  sharing: { alt: t.gallery.items['task-detail'].alt, desktop: [439, 458], mobile: [390, 550], file: (device: string, theme: string) => `/images/proof/task-detail-${device === 'mobile' ? 'mobile-' : ''}${theme}` },
+  recurrence: { alt: t.gallery.items['recurrence-reminders'].alt, desktop: [439, 472], mobile: [390, 436], file: (device: string, theme: string) => `/images/proof/recurrence-reminders-${device === 'mobile' ? 'mobile-' : ''}${theme}` },
+  dashboard: { alt: t.capture.dashboardAlt, desktop: [438, 518], mobile: [390, 646], file: (device: string, theme: string) => `/images/dashboard-${device}-${theme}` },
+}[name];
+const srcset = (device: string, theme: string) => `${image.file(device, theme)}.webp 1x, ${image.file(device, theme)}-2x.webp 2x`;
+---
+<figure class="guide-image">
+  {(['light', 'dark'] as const).map(theme => (
+    <picture class={`shots-${theme}`}>
+      <source media="(max-width: 700px)" srcset={srcset('mobile', theme)} width={image.mobile[0]} height={image.mobile[1]} />
+      <img src={`${image.file('desktop', theme)}.webp`} srcset={srcset('desktop', theme)} width={image.desktop[0]} height={image.desktop[1]} alt={image.alt} loading="lazy" decoding="async" />
+    </picture>
+  ))}
+</figure>

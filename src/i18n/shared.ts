@@ -12,6 +12,9 @@ export const localeInfo: Record<Locale, { name: string; dir: 'ltr' | 'rtl'; og: 
 
 export const pageUrl = (locale: Locale, path = '') => `${locale === 'en' ? '/' : `/${locale}/`}${path ? `${path}/` : ''}`;
 
+export const guidePaths = ['features', 'households', 'teams', 'self-hosting', 'switch', 'faq'] as const;
+export type GuidePath = (typeof guidePaths)[number];
+
 export const version = 'v0.1.0-beta.5';
 
 const repo = 'https://github.com/iuliandita/ditero';
@@ -25,6 +28,9 @@ export const links = {
   portability: `${repo}/blob/${version}/docs/runbooks/data-portability.md`,
   backup: `${repo}/blob/${version}/docs/runbooks/backup-restore.md`,
   security: `${repo}/blob/${version}/docs/security.md#operator-blind-attachments`,
+  keyLoss: `${repo}/blob/${version}/docs/runbooks/e2e-key-loss.md`,
+  notifications: `${repo}/blob/${version}/docs/notifications.md`,
+  changelog: `${repo}/blob/develop/CHANGELOG.md`,
   issues: `${repo}/issues`,
   license: `${repo}/blob/${version}/LICENSE`,
   cli: `${repo}/blob/${version}/docs/cli.md`,

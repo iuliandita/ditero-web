@@ -8,12 +8,13 @@ import groteskFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-
 import groteskExtendedFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-ext-wght-normal.woff2?url';
 import arabicFont from '@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2?url';
 import '@fontsource-variable/schibsted-grotesk/wght.css';
-import { copy, extra, locales, localeInfo, pageUrl, links, version, type Locale } from '../content';
+import { copy, extra, guidePaths, guides, locales, localeInfo, pageUrl, links, version, type Locale } from '../content';
 import '../styles/site.css';
-interface Props { locale: Locale; title?: string; description?: string; path?: string; noindex?: boolean; hero?: boolean }
-const { locale, title = copy[locale].meta.title, description = copy[locale].meta.description, path = '', noindex = false, hero = false } = Astro.props;
+interface Props { locale: Locale; title?: string; description?: string; path?: string; noindex?: boolean; hero?: boolean; breadcrumb?: string; structuredData?: object[] }
+const { locale, title = copy[locale].meta.title, description = copy[locale].meta.description, path = '', noindex = false, hero = false, breadcrumb, structuredData = [] } = Astro.props;
 const t = copy[locale];
 const x = extra[locale];
+const g = guides[locale];
 const info = localeInfo[locale];
 const production = import.meta.env.SITE_ENV === 'production' && !noindex;
 const root = 'https://ditero.app';
@@ -22,8 +23,7 @@ const home = pageUrl(locale);
 const ogImage = root + '/og/ditero-og.png';
 const cardAlt = copy.en.meta.title;
 const pageTitle = `${title} | Ditero`;
-const jsonLd = {
-  '@context': 'https://schema.org',
+const application = {
   '@type': 'SoftwareApplication',
   name: 'Ditero',
   description: t.meta.description,
@@ -36,11 +36,26 @@ const jsonLd = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   license: 'https://opensource.org/licenses/MIT',
   sameAs: links.project,
+  featureList: x.features.groups.map(group => group.title),
+  author: { '@type': 'Person', name: 'Iulian Dita', url: links.creator },
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    application,
+    { '@type': 'WebSite', name: 'Ditero', url: root + home, inLanguage: locale },
+    ...(breadcrumb ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Ditero', item: root + home }, { name: breadcrumb, item: canonical }].map((entry, index) => ({ '@type': 'ListItem', position: index + 1, ...entry })),
+    }] : []),
+    ...structuredData,
+  ],
 };
 const nav: [string, string][] = [
   [t.ui.features, home + '#features'],
   [t.ui.access, home + '#access'],
   [t.ui.selfHost, home + '#self-host'],
+  [g.faq.nav, pageUrl(locale, 'faq')],
   [t.ui.support, home + '#support'],
 ];
 ---
@@ -131,8 +146,12 @@ const nav: [string, string][] = [
         </a>
         <p>{t.ui.footerNote}</p>
       </div>
-      <nav aria-label={t.ui.footerNav}>
-        <a href={home + '#features'}>{t.ui.features}</a>
+      <nav class="footer-guides" aria-labelledby="footer-guides">
+        <p id="footer-guides">{g.ui.guides}</p>
+        {guidePaths.map(guide => <a href={pageUrl(locale, guide)}>{(guide === 'faq' ? g.faq : g.pages[guide]).nav}</a>)}
+      </nav>
+      <nav class="footer-project" aria-label={t.ui.footerNav}>
+        <p>{g.ui.project}</p>
         <a href={home + '#access'}>{t.ui.access}</a>
         <a href={home + '#support'}>{t.ui.support}</a>
         <a href={pageUrl(locale, 'about')}>{t.ui.about}</a>

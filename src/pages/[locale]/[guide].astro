@@ -1,0 +1,7 @@
+---
+import Guide from '../../components/Guide.astro';
+import { guidePaths, locales, type GuidePath, type Locale } from '../../content';
+export const getStaticPaths = () => locales.filter(locale => locale !== 'en').flatMap(locale => guidePaths.map(guide => ({ params: { locale, guide }, props: { locale, path: guide } })));
+const { locale, path } = Astro.props as { locale: Locale; path: GuidePath };
+---
+<Guide locale={locale} path={path} />

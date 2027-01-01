@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locales, pageUrl, links, version } from '../src/i18n/shared.ts';
 
-export const contract = { locales, pageUrl, paths: ['', 'about', 'privacy'], origin: 'https://ditero.app', repository: links.project, releaseUrl: links.release, softwareVersion: version, downloads: false };
+export const contract = { locales, pageUrl, paths: ['', 'about', 'privacy', 'features', 'households', 'teams', 'self-hosting', 'switch', 'faq'], origin: 'https://ditero.app', repository: links.project, releaseUrl: links.release, softwareVersion: version, downloads: false };
 
 // Generated HTML uses quoted or unquoted attributes; script bodies are not tags.
 function tags(html, name) {
@@ -49,7 +49,7 @@ export function checkOutput(root, production) {
         const json = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map(match => {
           try { return JSON.parse(match[1]); } catch { return {}; }
         });
-        fail(`${route}: release metadata`, json.some(item => item.softwareVersion === contract.softwareVersion));
+        fail(`${route}: release metadata`, json.flatMap(item => item['@graph'] ?? [item]).some(item => item.softwareVersion === contract.softwareVersion));
       }
       fail(`${route}: injected analytics`, !tags(html, 'script').some(tag => /cloudflareinsights|google-analytics|googletagmanager/i.test(tag.src ?? '') || 'data-cf-beacon' in tag));
     }

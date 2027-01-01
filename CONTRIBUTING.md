@@ -6,7 +6,7 @@ Install with `bun install --frozen-lockfile` using the Bun and Node versions in 
 
 ```sh
 bun run check
-bun test scripts/check-output.test.mjs
+bun test scripts
 bun run build
 bun run check:output
 SITE_ENV=production bun run build

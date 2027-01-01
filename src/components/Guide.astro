@@ -1,0 +1,51 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import FeatureText from './FeatureText.astro';
+import GuideImage from './GuideImage.astro';
+import { copy, guidePaths, guides, links, pageUrl, type GuidePath, type Locale } from '../content';
+interface Props { locale: Locale; path: GuidePath }
+const { locale, path } = Astro.props;
+const g = guides[locale];
+const page = path === 'faq' ? g.faq : g.pages[path];
+const isGuide = (to: string): to is GuidePath => (guidePaths as readonly string[]).includes(to);
+const related = guidePaths.filter(other => other !== path);
+const name = (other: GuidePath) => (other === 'faq' ? g.faq : g.pages[other]).nav;
+const faqData = path === 'faq' ? [{
+  '@type': 'FAQPage',
+  inLanguage: locale,
+  mainEntity: g.faq.groups.flatMap(group => group.items).map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+}] : [];
+---
+<SiteLayout locale={locale} path={path} title={page.title} description={page.description} breadcrumb={page.nav} structuredData={faqData}>
+  <article class="guide wrap">
+    <header class="guide-head">
+      <h1>{page.h1}</h1>
+      <p class="lead">{page.lead}</p>
+    </header>
+    {path === 'faq' ? g.faq.groups.map(group => (
+      <section class="guide-section" id={group.id} aria-labelledby={`${group.id}-title`}>
+        <h2 id={`${group.id}-title`}>{group.h}</h2>
+        <div class="guide-body">
+          {group.items.map(item => <div class="answer" id={item.id}><h3>{item.q}</h3><p><FeatureText text={item.a} /></p></div>)}
+        </div>
+      </section>
+    )) : g.pages[path].sections.map(section => (
+      <section class="guide-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`}>{section.h}</h2>
+        <div class="guide-body">
+          {section.p.map(text => <p><FeatureText text={text} /></p>)}
+          {section.items && <ul class="plain" role="list">{section.items.map(item => <li><FeatureText text={item} /></li>)}</ul>}
+          {section.link && <a class="text-link" href={isGuide(section.link.to) ? pageUrl(locale, section.link.to) : links[section.link.to]}>{section.link.label}</a>}
+          {section.image && <GuideImage name={section.image} locale={locale} />}
+        </div>
+      </section>
+    ))}
+    <footer class="guide-end">
+      <a class="button" href={links.deploy}>{copy[locale].hero.primary}</a>
+      <nav aria-labelledby="guide-more">
+        <h2 id="guide-more">{g.ui.more}</h2>
+        <ul role="list">{related.map(other => <li><a class="text-link" href={pageUrl(locale, other)}>{name(other)}</a></li>)}</ul>
+      </nav>
+    </footer>
+  </article>
+</SiteLayout>

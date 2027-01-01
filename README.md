@@ -14,7 +14,7 @@ Use Bun 1.5.0 and Node.js 26.
 bun install --frozen-lockfile
 bun run dev
 bun run check
-bun test scripts/check-output.test.mjs
+bun test scripts
 bun run build
 bun run check:output
 bun run preview

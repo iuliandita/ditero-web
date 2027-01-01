@@ -177,7 +177,9 @@ Arabic body uses 1.85 line height. Arabic headings have zero tracking and 1.4 li
 
 ## Layout
 
-The page wrap is at most 57.875rem (926px) with fluid gutters; document pages use 44rem. Shared fluid section spacing preserves the order: hero, product tour (shopping, sharing, recurrence, dashboard), features, assistant, apps and tools, hosting, support.
+The page wrap is at most 57.875rem (926px) with fluid gutters; document pages use 44rem. Shared fluid section spacing preserves the order: hero, product tour (shopping, sharing, recurrence, dashboard), audiences, features, assistant, apps and tools, reasons to self-host, hosting, switching, common questions, support.
+
+Guide pages (features, households, teams, self-hosting, switch, FAQ) use the full page wrap. Each section is a hairline-separated row with its h2 in a 17rem column at the logical start and open copy beside it; real app captures sit under the copy at their native width. At 700px and below the columns stack. Guide copy is never folded; only the homepage question excerpt uses disclosures. Guide text lives in `src/i18n/guides/`, and `scripts/guides.test.mjs` keeps every locale's structure equal to English.
 
 The hero centers h1, a balanced lead capped at 34rem, actions, one metadata row and the capture. It uses 2.5rem top padding, a 2.5rem capture gap and 4rem bottom padding. The actions are the primary setup button, an Apps and tools link and, above 760px, a link to the product tour that also selects its first choice. The platform text includes the Bun-bundled CLI, TUI and MCP qualification, with isolated technical names. It and the single underlined release-stage and version link form a centered wrapping row with a 1rem column gap and no separator. The version alone is monospace. Below 481px copy and metadata align to the logical start; through 700px the hero uses 2rem top padding, a 1.5rem capture gap and 3rem bottom padding.
 

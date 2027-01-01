@@ -5,6 +5,12 @@
 ## Pages
 
 - [Home](https://ditero.app/): Share shopping lists, chores, habits and projects from one server you run.
+- [Features](https://ditero.app/features/): Typed lists, recurring chores, habits, reminders with escalation, views, encrypted attachments, import and export, API, CLI and MCP.
+- [Households](https://ditero.app/households/): Shared shopping lists and chores for families and flat shares.
+- [Clubs and teams](https://ditero.app/teams/): Events, assignments and roles for clubs, associations and small teams.
+- [Self-hosting](https://ditero.app/self-hosting/): Requirements, setup, HTTPS, backups, updates and what the server can see.
+- [Switch to Ditero](https://ditero.app/switch/): What is imported from Todoist, TickTick, Microsoft To Do, Trello and CSV, and what is not.
+- [FAQ](https://ditero.app/faq/): Cost, offline use, devices, privacy and hosting.
 - [About](https://ditero.app/about/): Shared tasks, shopping and routines for households and small groups on a server they run. The project is in beta.
 - [Privacy](https://ditero.app/privacy/): Privacy information for the Ditero project website.
 

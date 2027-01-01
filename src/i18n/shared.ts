@@ -15,7 +15,7 @@ export const pageUrl = (locale: Locale, path = '') => `${locale === 'en' ? '/' :
 export const guidePaths = ['features', 'households', 'teams', 'self-hosting', 'switch', 'faq'] as const;
 export type GuidePath = (typeof guidePaths)[number];
 
-export const version = 'v0.1.0-beta.5';
+export const version = 'v0.1.0-beta.6';
 
 const repo = 'https://github.com/iuliandita/ditero';
 export const links = {

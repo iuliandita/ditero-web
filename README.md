@@ -6,7 +6,7 @@ Built with Astro, TypeScript, and native CSS. English, German, Spanish, French, 
 
 ## Development
 
-The current public release is [v0.1.0-beta.5](https://github.com/iuliandita/ditero/releases/tag/v0.1.0-beta.5).
+The current public release is [v0.1.0-beta.6](https://github.com/iuliandita/ditero/releases/tag/v0.1.0-beta.6).
 
 Use Bun 1.5.0 and Node.js 26.
 

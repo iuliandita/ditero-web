@@ -20,9 +20,9 @@ function fixture(root) {
   write('sitemap.xml', `<urlset>${contract.locales.flatMap(locale => contract.paths.map(path => `<url><loc>${contract.origin}${contract.pageUrl(locale, path)}</loc></url>`)).join('')}</urlset>`);
 }
 
-test('release contract targets beta.5', () => {
-  expect(contract.softwareVersion).toBe('v0.1.0-beta.5');
-  expect(contract.releaseUrl).toBe(`${contract.repository}/releases/tag/v0.1.0-beta.5`);
+test('release contract targets beta.6', () => {
+  expect(contract.softwareVersion).toBe('v0.1.0-beta.6');
+  expect(contract.releaseUrl).toBe(`${contract.repository}/releases/tag/v0.1.0-beta.6`);
 });
 
 test.each(['valid', 'wrong canonical', 'missing route', 'production as preview', 'duplicate beacon'])('%s output', scenario => {

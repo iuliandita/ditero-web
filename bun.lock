@@ -5,8 +5,8 @@
     "": {
       "name": "ditero-web",
       "dependencies": {
-        "@fontsource-variable/noto-sans-arabic": "6.0.0",
-        "@fontsource-variable/schibsted-grotesk": "6.0.1",
+        "@fontsource-variable/noto-sans-arabic": "6.0.1",
+        "@fontsource-variable/schibsted-grotesk": "6.0.2",
         "astro": "7.5.4",
       },
       "devDependencies": {
@@ -189,9 +189,9 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fontsource-variable/noto-sans-arabic": ["@fontsource-variable/noto-sans-arabic@6.0.0", "", {}, "sha512-hcKBV9zNxmJ0yM8d9OO9QouFynbXTTl0iT/exv2dJfMDiv7Ar9qffK6kVdukeItOyduLOE/qclTNNltMFzfL5Q=="],
+    "@fontsource-variable/noto-sans-arabic": ["@fontsource-variable/noto-sans-arabic@6.0.1", "", {}, "sha512-9joRCNY5r9o69wiolCeNIVJL5Il/wkYb8KNbZd8QmHrzH/ZeR1GNCxyKrBRVwJ13JfoJWJxQEdHtH+1WJ3S8SA=="],
 
-    "@fontsource-variable/schibsted-grotesk": ["@fontsource-variable/schibsted-grotesk@6.0.1", "", {}, "sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw=="],
+    "@fontsource-variable/schibsted-grotesk": ["@fontsource-variable/schibsted-grotesk@6.0.2", "", {}, "sha512-5KmO9us4Dx7dEb8pBHOodRlphFLa+ga3XvfWsK7JgPV7FzKcnSv3lshrwUg2Oa/p3mSuEo76ik1bVyijwjYuIg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
